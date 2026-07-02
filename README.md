@@ -86,6 +86,7 @@ src/
 └── app/
     ├── (tabs)/
     │   ├── _layout.tsx          # Configuración de la barra de tabs
+    │   ├── index.tsx            # Pantalla inicial (redirección al tab por defecto)
     │   ├── pokedex.tsx          # Tab Pokédex
     │   └── profile.tsx          # Tab Perfil de entrenador
     ├── components/
