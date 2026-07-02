@@ -1,56 +1,103 @@
-# Welcome to your Expo app 👋
+# MyPokedex �
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil hecha con [Expo](https://expo.dev) y [Expo Router](https://docs.expo.dev/router/introduction) que combina un explorador de Pokémon (consumiendo la [PokéAPI](https://pokeapi.co)) con un formulario para crear tu perfil de entrenador.
 
-## Get started
+## 📑 Descripción de los tabs
 
-1. Install dependencies
+La navegación principal usa una barra de pestañas (tabs) con dos secciones:
+
+### 1. Pokédex 🌍
+
+Pestaña principal para explorar Pokémon.
+
+- Muestra un listado infinito de Pokémon obtenidos desde la PokéAPI (se cargan más resultados automáticamente al llegar al final de la lista).
+- Permite refrescar la lista con el gesto de "deslizar hacia abajo" (pull to refresh).
+- Al tocar un Pokémon se abre un detalle (modal) con su imagen, altura, peso y tipos.
+- Incluye estados de carga, error y opción de reintentar cuando falla la petición.
+
+### 2. Perfil de entrenador 👤
+
+Pestaña para crear y visualizar tu perfil de entrenador mediante un formulario por pasos.
+
+- Formulario dividido en 2 pasos (Paso 1 y Paso 2) con validaciones.
+- Al completarlo se genera una tarjeta de entrenador (Trainer Card) con tus datos.
+- El estado del entrenador se guarda con [Zustand](https://github.com/pmndrs/zustand), por lo que se mantiene mientras usas la app.
+- Incluye la opción de reiniciar el perfil para volver a llenar el formulario.
+
+## 🛠️ Tecnologías principales
+
+- **Expo** `~54` + **Expo Router** (navegación basada en archivos)
+- **React Native** `0.81`
+- **TanStack React Query** para el manejo de peticiones y caché de datos
+- **Zustand** para el estado global del entrenador
+- **Yup** para la validación del formulario
+- **Axios** para las peticiones HTTP
+
+## 🚀 Cómo levantar el proyecto localmente
+
+### Requisitos previos
+
+- [Node.js](https://nodejs.org/) (versión LTS recomendada)
+- npm (incluido con Node.js)
+- La app [Expo Go](https://expo.dev/go) en tu celular, o un emulador de Android / simulador de iOS
+
+### Pasos
+
+1. Instala las dependencias
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Inicia el servidor de desarrollo
+
+   ```bash
+   npm start
+   ```
+
+   Este comando ejecuta internamente `expo start`. También puedes usar directamente:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Abre la aplicación
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   Una vez iniciado, en la terminal verás un código QR y varias opciones. Puedes abrir la app en:
+   - **Expo Go**: escanea el código QR con tu celular (Android desde la app Expo Go, iOS desde la cámara).
+   - **Emulador de Android**: presiona la tecla `a` en la terminal.
+   - **Simulador de iOS**: presiona la tecla `i` en la terminal (solo en macOS).
+   - **Navegador web**: presiona la tecla `w` en la terminal.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Comandos disponibles
 
-## Get a fresh project
+| Comando           | Descripción                                          |
+| ----------------- | ---------------------------------------------------- |
+| `npm start`       | Inicia el servidor de desarrollo de Expo             |
+| `npm run android` | Inicia la app directamente en un emulador de Android |
+| `npm run ios`     | Inicia la app directamente en un simulador de iOS    |
+| `npm run web`     | Inicia la app en el navegador web                    |
+| `npm run lint`    | Ejecuta el linter (ESLint) del proyecto              |
 
-When you're ready, run:
+## 📂 Estructura del proyecto
 
-```bash
-npm run reset-project
+```
+src/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx      # Configuración de la barra de tabs
+│   │   ├── pokedex.tsx      # Tab Pokédex
+│   │   └── profile.tsx      # Tab Perfil de entrenador
+│   ├── hooks/               # Hooks personalizados (peticiones, perfil)
+│   ├── store/               # Estado global (Zustand)
+│   ├── _layout.tsx          # Layout raíz de la app
+│   └── +not-found.tsx       # Pantalla 404
+└── components/
+    └── FormSteps/           # Componentes del formulario por pasos
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📚 Más información
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Documentación de Expo](https://docs.expo.dev/)
+- [Documentación de Expo Router](https://docs.expo.dev/router/introduction)
+- [PokéAPI](https://pokeapi.co/docs/v2)
