@@ -83,17 +83,23 @@ Pestaña para crear y visualizar tu perfil de entrenador mediante un formulario 
 
 ```
 src/
-├── app/
-│   ├── (tabs)/
-│   │   ├── _layout.tsx      # Configuración de la barra de tabs
-│   │   ├── pokedex.tsx      # Tab Pokédex
-│   │   └── profile.tsx      # Tab Perfil de entrenador
-│   ├── hooks/               # Hooks personalizados (peticiones, perfil)
-│   ├── store/               # Estado global (Zustand)
-│   ├── _layout.tsx          # Layout raíz de la app
-│   └── +not-found.tsx       # Pantalla 404
-└── components/
-    └── FormSteps/           # Componentes del formulario por pasos
+└── app/
+    ├── (tabs)/
+    │   ├── _layout.tsx          # Configuración de la barra de tabs
+    │   ├── pokedex.tsx          # Tab Pokédex
+    │   └── profile.tsx          # Tab Perfil de entrenador
+    ├── components/
+    │   └── FormSteps/           # Componentes del formulario por pasos
+    │       ├── Step1.tsx        # Paso 1 del formulario
+    │       ├── Step2.tsx        # Paso 2 del formulario
+    │       ├── TrainerCard.tsx  # Tarjeta de entrenador generada
+    │       └── validation.ts    # Esquemas de validación (Yup)
+    ├── hooks/
+    │   ├── useGetPokemons.ts    # Hook para obtener Pokémon de la API
+    │   └── useHandleProfile.ts  # Hook para manejar el perfil de entrenador
+    ├── store/
+    │   └── trainerStore.ts      # Estado global del entrenador (Zustand)
+    └── _layout.tsx              # Layout raíz de la app
 ```
 
 ## 📚 Más información
